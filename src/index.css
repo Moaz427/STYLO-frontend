@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Premium Color Palette */
+  --stylo-blue: #0A2463;           /* Deep sophisticated blue */
+  --stylo-blue-light: #E0E7FF;     /* Soft blue background */
+  --stylo-blue-dark: #001235;      /* Darkest navy blue */
+  --stylo-accent: #3E8EED;         /* Bright interactive blue */
+  --stylo-accent-light: #EAF3FD;   /* Soft interactive background */
+  
+  --stylo-dark: #111827;           /* Slate black for primary text */
+  --stylo-text: #374151;           /* Secondary dark text */
+  --stylo-text-muted: #6B7280;     /* Muted grey text */
+  
+  --stylo-bg: #FFFFFF;             /* Pure white */
+  --stylo-bg-alt: #F9FAFB;         /* Ultra light grey */
+  --stylo-bg-glass: rgba(255, 255, 255, 0.85);
+  
+  --stylo-border: #E5E7EB;         /* Soft borders */
+  --stylo-border-focus: #93C5FD;
+  
+  /* Modern Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.02);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 25px rgba(62, 142, 237, 0.3);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Base Reset & Typography */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--stylo-text);
+  background: var(--stylo-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--stylo-dark);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: var(--stylo-accent);
+  transition: color var(--transition-fast);
+}
+
+/* UI Utilities */
+.glass-panel {
+  background: var(--stylo-bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+
+/* Buttons */
+.btn-stylo {
+  background: var(--stylo-dark);
+  color: white !important;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  font-size: 1.05rem;
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-stylo::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.btn-stylo:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--stylo-blue);
+}
+
+.btn-stylo:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.btn-stylo:active {
+  transform: translateY(1px);
+}
+
+.btn-stylo-outline {
+  background: transparent;
+  color: var(--stylo-dark) !important;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: 2px solid var(--stylo-border);
+  font-size: 1.05rem;
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-stylo-outline:hover {
+  background: var(--stylo-bg-alt);
+  border-color: var(--stylo-dark);
+  color: var(--stylo-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-accent {
+  background: var(--stylo-accent);
+  color: white !important;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: none;
+  font-size: 1.05rem;
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-accent:hover {
+  background: #2b7add;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(62, 142, 237, 0.4);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--stylo-bg-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--stylo-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stylo-text-muted);
+}
+
+/* Custom Input */
+.form-control {
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--stylo-border);
+  font-family: 'Outfit', sans-serif;
+  background: var(--stylo-bg-alt);
+  transition: all var(--transition-fast);
+  color: var(--stylo-dark);
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--stylo-accent);
+  background: white;
+  box-shadow: 0 0 0 4px var(--stylo-accent-light);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: var(--stylo-text-muted);
+  opacity: 0.7;
+}
+
+/* Badge */
+.stylo-badge {
+  background: var(--stylo-blue-light);
+  color: var(--stylo-blue);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid rgba(10, 36, 99, 0.1);
+  display: inline-block;
+}
+
+/* Section Title */
+.stylo-section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--stylo-dark);
+  letter-spacing: -1px;
+  margin-bottom: 1rem;
+}
+.stylo-section-subtitle {
+  font-size: 1.2rem;
+  color: var(--stylo-text-muted);
+  max-width: 600px;
+}
+
+/* Override Toastify */
+.Toastify__toast {
+  border-radius: 16px !important;
+  font-family: 'Outfit', sans-serif;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--stylo-border);
+}
+.Toastify__toast--success {
+  background: white !important;
+  color: var(--stylo-dark) !important;
+}
+.Toastify__progress-bar--success {
+  background: var(--stylo-accent) !important;
+}
